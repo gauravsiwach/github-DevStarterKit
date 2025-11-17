@@ -325,19 +325,55 @@ Copilot MUST end with:
 
 
 ---
-# 🚀 Next: Choose Project Type
+# 🚀 Next: Choose Technology/Framework
 
 After environment setup is complete, ask the user:
-> "Next step is project setup. Which library or framework do you want to use for your project?"
-Choices:
-- React
-- .NET
-- Java
-- Python
+> "Which technology or framework would you like to set up for this project?"
 
-Guide the user through the specific setup steps for their chosen project type.
+**Available Technologies:**
+- **React Native** → Setup file: `react-native/react-native-setup-instruction.md`
+- **React** → Setup file: `react/react-setup-instruction.md` (when available)
+- **Angular** → Setup file: `angular/angular-setup-instruction.md` (when available)
+- **.NET** → Setup file: `dotnet/dotnet-setup-instruction.md` (when available)
+- **Java** → Setup file: `java/java-setup-instruction.md` (when available)
+- **Node.js** → Setup file: `node/node-setup-instruction.md` (when available)
+- **Python** → Setup file: `python/python-setup-instruction.md` (when available)
 
-e.g. If the user selects React as the project type, follow the instructions in `react-project-setup.md`.
+**AI Instructions for Technology Routing:**
 
-Once the project setup is complete, resume the environment setup by returning to this file and continue with the validation checklist and configuration steps.
+1. **After user selects technology:**
+   - **FIRST**: Read `.github/copilot-instructions/system-policy.md` to understand system-wide policies (MANDATORY)
+   - **SECOND**: Read this file (`env_setup-instruction.md`) to understand environment context
+   - **THIRD**: Read `[technology]/[technology]-setup-instruction.md` for technology-specific setup
+
+2. **Apply in priority order:**
+   - System policies (mandatory, cannot be skipped)
+   - Environment requirements (must be met)
+   - Technology-specific configurations (can extend but not remove mandatory items)
+
+3. **Execute technology setup:**
+   - Follow technology-specific setup steps
+   - Ensure all system-wide mandatory components are included
+   - Respect technology-specific preferences where they don't conflict with system policy
+   - Work on ONE technology at a time
+
+4. **After technology setup completes:**
+   - Return to this file (`env_setup-instruction.md`)
+   - Continue with validation checklist (Section 4)
+   - Verify all system-wide requirements are met
+
+**Important Rules:**
+- **One technology at a time**: Complete one technology setup fully before starting another
+- **System policies take precedence**: Technology-specific configs cannot remove mandatory system components
+- **Technology-specific configs can only ADD**: They can extend system policies but not remove mandatory components
+- **If user wants multiple technologies**: Complete one fully, validate it, then proceed to the next
+
+**Example Flow:**
+1. User selects "React Native"
+2. AI reads: `system-policy.md` → `env_setup-instruction.md` → `react-native/react-native-setup-instruction.md`
+3. AI executes React Native setup with system policies enforced
+4. AI returns to this file for validation
+5. Setup complete
+
+Once the technology setup is complete, resume the environment setup by returning to this file and continue with the validation checklist and configuration steps.
 
